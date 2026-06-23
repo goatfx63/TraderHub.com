@@ -1,0 +1,134 @@
+🚀 FULL REPLIT AI PROMPT (COPY EVERYTHING)
+You are a senior full-stack engineer. Upgrade my existing imported web project into a professional advanced trading simulation platform.
+Build a complete production-ready full-stack application with frontend, backend, authentication, database, and real-time trading simulation.
+🧠 CORE OBJECTIVE
+Create a TradingView-style trading simulator web app with:
+Real-time candlestick chart
+User authentication (OTP verified)
+Demo trading system with virtual balance
+AI trading assistant (floating widget)
+Admin dashboard
+Clean modern fintech UI
+This is a simulation platform only (NO real money, NO real banking integration).
+📊 1. REAL-TIME CANDLESTICK CHART SYSTEM
+Use TradingView Lightweight Charts library
+Build a live candle engine that updates every 1–3 seconds
+Candles must include:
+Open, High, Low, Close (OHLC)
+Generate price movement using:
+Simulated market random walk OR WebSocket feed
+Add:
+Buy/Sell markers on chart
+Smooth animation updates
+Zoom and pan support
+🤖 2. AI TRADING ASSISTANT (FLOATING WIDGET)
+Create a floating AI panel on the right side of the screen.
+Features:
+Suggests:
+BUY
+SELL
+HOLD
+Uses simple trading logic:
+Moving averages (MA crossover)
+RSI overbought/oversold
+Trend detection
+Optional toggle:
+“Auto Trade Simulation ON/OFF”
+AI must ONLY operate in simulation mode (no real trading)
+🔐 3. AUTH SYSTEM (LOGIN + OTP VERIFICATION)
+Use Supabase or Firebase Authentication.
+Flow:
+User signs up with email + password
+OTP verification sent to email
+User must verify OTP before accessing dashboard
+Secure session handling (JWT or built-in auth)
+👤 4. USER ACCOUNT SYSTEM
+Each user has:
+Starting demo balance: $700 virtual funds
+Profile page showing:
+Balance
+Profit/Loss
+Trade history
+All trades stored in database
+Trade logic:
+When user clicks BUY/SELL:
+Open trade entry is recorded
+Simulated outcome updates balance
+💰 5. TRADING ENGINE (SIMULATION ONLY)
+Build a trading engine that:
+Opens trades (Buy/Sell)
+Uses lot size input
+Optional stop loss / take profit simulation
+Calculates profit/loss based on candle movement
+Important:
+DO NOT connect to real financial APIs
+DO NOT execute real trades
+Everything must be virtual simulation
+🧾 6. ADMIN DASHBOARD
+Admin email: 👉 nyeripubo@gmail.com
+Admin features:
+View all users
+View all trades
+Edit user demo balances (for testing only)
+Monitor system activity
+🎨 7. UI/UX DESIGN
+Design a modern fintech UI:
+Dark theme (TradingView style)
+Glassmorphism panels
+Smooth animations
+Mobile responsive layout
+Clean sidebar navigation:
+Dashboard
+Chart
+Trades
+Profile
+Admin (if admin)
+⚙️ 8. BACKEND SYSTEM
+Use Node.js + Express.
+Backend must include:
+REST API for:
+Auth
+Trades
+User data
+WebSocket server for:
+Live candle updates
+Database integration (Supabase or Firebase)
+🗄️ 9. DATABASE STRUCTURE
+Create tables/collections:
+Users:
+id
+email
+password_hash
+balance
+isAdmin
+Trades:
+id
+userId
+type (BUY/SELL)
+entryPrice
+exitPrice
+profitLoss
+timestamp
+📡 10. REAL-TIME SYSTEM
+Use WebSockets to:
+Push candle updates live
+Update chart instantly
+Sync trades in real time
+🧠 11. AI LOGIC (SIMPLE IMPLEMENTATION)
+AI should:
+Analyze last candles
+Detect trend direction
+Suggest trade direction
+Not claim guaranteed wins
+Keep realistic probabilistic behavior
+🚀 FINAL OUTPUT REQUIREMENTS
+Fully working full-stack project
+Clean folder structure:
+/frontend
+/backend
+/components
+/services
+Production-ready code
+No placeholder UI
+No broken routes
+Must run with one click in Replit

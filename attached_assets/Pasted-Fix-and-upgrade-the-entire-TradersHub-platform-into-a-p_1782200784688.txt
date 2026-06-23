@@ -1,0 +1,190 @@
+Fix and upgrade the entire TradersHub platform into a professional broker-style trading application.
+
+CRITICAL FIXES
+
+1. Fix the candlestick chart runtime error:
+"Assertion failed: data must be asc ordered by time"
+
+Requirements:
+- Ensure all candle timestamps are unique.
+- Ensure candles are always sorted ascending by time.
+- Remove duplicate timestamps automatically.
+- Use series.update() for active candles.
+- Create a new candle only when the timeframe changes.
+- Prevent chart crashes from invalid data.
+- Support M1, M5, M15, M30, H1, H4, and D1 timeframes.
+
+REAL-TIME CHART ENGINE
+
+- Create a realistic market simulation engine.
+- Candles must move continuously in real time.
+- Generate realistic OHLC values.
+- Simulate bullish and bearish trends.
+- Simulate volatility and market momentum.
+- Support chart zooming and panning.
+- Display current market price line.
+- Add bid and ask prices.
+- Add crosshair support.
+- Add drawing tools.
+- Add trend lines.
+- Add horizontal and vertical lines.
+- Add Fibonacci tools.
+- Add support and resistance tools.
+- Add indicators:
+  - RSI
+  - MACD
+  - Moving Averages
+  - Bollinger Bands
+  - Stochastic
+  - ATR
+  - Volume
+
+TRADING SYSTEM
+
+- Fix all Buy and Sell functionality.
+- Ensure trades open correctly.
+- Ensure trades close correctly.
+- Add Stop Loss.
+- Add Take Profit.
+- Add Risk/Reward calculations.
+- Add lot size selection.
+- Add leverage settings.
+- Add floating profit and loss updates.
+- Add margin calculations.
+- Add free margin.
+- Add used margin.
+- Add equity calculations.
+- Add account balance calculations.
+
+MARKET SECTION
+
+- Fix all market data components.
+- Add Forex markets.
+- Add Cryptocurrency markets.
+- Add Stock markets.
+- Add Indices.
+- Add Commodities.
+- Add search functionality.
+- Add watchlists.
+- Add favorite assets.
+- Display:
+  - Bid
+  - Ask
+  - Spread
+  - Daily High
+  - Daily Low
+  - Market Status
+
+ACCOUNT SYSTEM
+
+Create separate account types:
+
+DEMO ACCOUNT
+- Demo accounts use virtual funds only.
+- Default demo balance: $10,000.
+- Allow resetting demo balance.
+- Demo trades affect only demo funds.
+- Deposits are simulated only.
+- Withdrawals must be disabled.
+- Display clear "Demo Account" labels throughout the platform.
+
+REAL ACCOUNT
+- Real accounts must be completely separate from demo accounts.
+- Real account balances must be stored independently.
+- Real account transaction history must be separate.
+- Real account deposits and withdrawals should use backend APIs when connected.
+- Add KYC verification status.
+- Add account verification status.
+- Add withdrawal request system.
+- Add deposit request system.
+
+AUTHENTICATION SYSTEM
+
+Use Resend for email OTP verification.
+
+Requirements:
+- Registration page.
+- Login page.
+- Email OTP verification using Resend.
+- Password reset using Resend.
+- OTP expiration timer.
+- OTP resend functionality.
+- Secure session handling.
+- Remember me option.
+- Email verification required before account activation.
+
+Use environment variables:
+RESEND_API_KEY
+FROM_EMAIL
+
+USER DASHBOARD
+
+- Professional dashboard layout.
+- Account overview.
+- Balance card.
+- Equity card.
+- Margin card.
+- Open positions panel.
+- Closed positions panel.
+- Trade history.
+- Deposit history.
+- Withdrawal history.
+- Account performance analytics.
+- Trading statistics.
+
+ADMIN PANEL
+
+Create a secure admin dashboard.
+
+Features:
+- User management.
+- Deposit monitoring.
+- Withdrawal monitoring.
+- KYC approval.
+- Account verification.
+- User activity logs.
+- Trading activity logs.
+- Platform statistics.
+- Email management.
+
+UI / UX IMPROVEMENTS
+
+- Make the platform look like a professional broker terminal.
+- Fully responsive mobile design.
+- Dark mode.
+- Light mode.
+- Modern trading dashboard layout.
+- Smooth animations.
+- Fast loading performance.
+- Professional charts.
+- Professional order panels.
+- Professional market watch panels.
+
+DATABASE
+
+Store:
+- Users
+- OTP codes
+- Account balances
+- Demo balances
+- Real balances
+- Trades
+- Deposits
+- Withdrawals
+- KYC status
+- Transaction history
+- Notifications
+
+SECURITY
+
+- Secure password hashing.
+- Rate limiting.
+- Input validation.
+- CSRF protection.
+- Session protection.
+- Role-based permissions.
+- Secure API routes.
+
+FINAL REQUIREMENT
+
+Review the entire project and automatically fix all broken trading, market, chart, account, authentication, dashboard, and admin features so the platform behaves like a professional trading application with realistic market simulation, separate demo and real account systems, and Resend-powered email OTP verification.

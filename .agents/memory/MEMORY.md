@@ -1,0 +1,4 @@
+- [Lightweight Charts v5 API](lc-v5.md) — v5 changed addCandlestickSeries → addSeries(CandlestickSeries, opts); requires static import; chart div must always be in DOM at mount.
+- [WebSocket proxy routing](ws-proxy.md) — WebSocket paths need explicit entry in artifact.toml paths array alongside /api, otherwise the shared proxy drops WS connections.
+- [LW Chart candle dedup fix](lc-candle-fix.md) — "data must be asc ordered by time" error fixed by prepareCandles() in indicators.ts; also merge style props on framer-motion drag elements (no duplicate style attr in JSX).
+- [TradingAI ARIA widget](aria-widget.md) — Draggable via framer-motion useMotionValue x/y + drag prop; position persisted to localStorage("aria-pos"); style must be merged into single style prop (not two separate).

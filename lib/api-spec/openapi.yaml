@@ -1,0 +1,589 @@
+openapi: 3.1.0
+info:
+  title: Api
+  version: 0.1.0
+  description: TradersHub API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: dashboard
+    description: Dashboard and overview
+  - name: portfolio
+    description: Portfolio management
+  - name: trades
+    description: Trade operations
+  - name: markets
+    description: Market data
+  - name: signals
+    description: AI trading signals
+  - name: wallet
+    description: Wallet and transactions
+  - name: leaderboard
+    description: Leaderboard rankings
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /dashboard/stats:
+    get:
+      operationId: getDashboardStats
+      tags: [dashboard]
+      summary: Get dashboard statistics
+      responses:
+        "200":
+          description: Dashboard stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardStats"
+
+  /dashboard/activity:
+    get:
+      operationId: getDashboardActivity
+      tags: [dashboard]
+      summary: Get recent activity feed
+      responses:
+        "200":
+          description: Activity items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ActivityItem"
+
+  /portfolio:
+    get:
+      operationId: getPortfolio
+      tags: [portfolio]
+      summary: Get portfolio summary
+      responses:
+        "200":
+          description: Portfolio data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Portfolio"
+
+  /portfolio/positions:
+    get:
+      operationId: getPositions
+      tags: [portfolio]
+      summary: Get open positions
+      responses:
+        "200":
+          description: List of open positions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Position"
+
+  /trades:
+    get:
+      operationId: getTrades
+      tags: [trades]
+      summary: Get trade history
+      responses:
+        "200":
+          description: List of trades
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Trade"
+    post:
+      operationId: createTrade
+      tags: [trades]
+      summary: Open a new trade
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TradeInput"
+      responses:
+        "201":
+          description: Trade opened
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Trade"
+
+  /trades/{id}/close:
+    patch:
+      operationId: closeTrade
+      tags: [trades]
+      summary: Close a trade
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Trade closed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Trade"
+
+  /markets:
+    get:
+      operationId: getMarkets
+      tags: [markets]
+      summary: Get list of markets/instruments
+      responses:
+        "200":
+          description: List of markets
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Market"
+
+  /markets/{symbol}:
+    get:
+      operationId: getMarket
+      tags: [markets]
+      summary: Get a single market by symbol
+      parameters:
+        - name: symbol
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Market data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Market"
+
+  /markets/{symbol}/candles:
+    get:
+      operationId: getMarketCandles
+      tags: [markets]
+      summary: Get OHLCV candle data for a market
+      parameters:
+        - name: symbol
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Candle data
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Candle"
+
+  /signals:
+    get:
+      operationId: getSignals
+      tags: [signals]
+      summary: Get AI trading signals
+      responses:
+        "200":
+          description: AI signals list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Signal"
+
+  /wallet:
+    get:
+      operationId: getWallet
+      tags: [wallet]
+      summary: Get wallet info and balance
+      responses:
+        "200":
+          description: Wallet data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Wallet"
+
+  /wallet/transactions:
+    get:
+      operationId: getTransactions
+      tags: [wallet]
+      summary: Get wallet transaction history
+      responses:
+        "200":
+          description: Transaction list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Transaction"
+
+  /wallet/deposit:
+    post:
+      operationId: depositFunds
+      tags: [wallet]
+      summary: Deposit funds to wallet
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FundInput"
+      responses:
+        "200":
+          description: Deposit result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Wallet"
+
+  /wallet/withdraw:
+    post:
+      operationId: withdrawFunds
+      tags: [wallet]
+      summary: Withdraw funds from wallet
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FundInput"
+      responses:
+        "200":
+          description: Withdrawal result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Wallet"
+
+  /leaderboard:
+    get:
+      operationId: getLeaderboard
+      tags: [leaderboard]
+      summary: Get top traders leaderboard
+      responses:
+        "200":
+          description: Leaderboard entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/LeaderboardEntry"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+
+    DashboardStats:
+      type: object
+      required: [totalBalance, equity, profitLoss, profitLossPercent, openTrades, winRate, totalTrades, dailyPnl]
+      properties:
+        totalBalance:
+          type: number
+        equity:
+          type: number
+        profitLoss:
+          type: number
+        profitLossPercent:
+          type: number
+        openTrades:
+          type: integer
+        winRate:
+          type: number
+        totalTrades:
+          type: integer
+        dailyPnl:
+          type: number
+
+    ActivityItem:
+      type: object
+      required: [id, type, description, timestamp, amount]
+      properties:
+        id:
+          type: integer
+        type:
+          type: string
+          enum: [trade_opened, trade_closed, deposit, withdrawal, signal, achievement]
+        description:
+          type: string
+        timestamp:
+          type: string
+        amount:
+          type: ["number", "null"]
+        symbol:
+          type: ["string", "null"]
+        pnl:
+          type: ["number", "null"]
+
+    Portfolio:
+      type: object
+      required: [totalValue, balance, equity, margin, freeMargin, marginLevel, unrealizedPnl, realizedPnl]
+      properties:
+        totalValue:
+          type: number
+        balance:
+          type: number
+        equity:
+          type: number
+        margin:
+          type: number
+        freeMargin:
+          type: number
+        marginLevel:
+          type: number
+        unrealizedPnl:
+          type: number
+        realizedPnl:
+          type: number
+
+    Position:
+      type: object
+      required: [id, symbol, type, volume, openPrice, currentPrice, pnl, pnlPercent, openTime, swap, commission]
+      properties:
+        id:
+          type: integer
+        symbol:
+          type: string
+        type:
+          type: string
+          enum: [buy, sell]
+        volume:
+          type: number
+        openPrice:
+          type: number
+        currentPrice:
+          type: number
+        pnl:
+          type: number
+        pnlPercent:
+          type: number
+        openTime:
+          type: string
+        swap:
+          type: number
+        commission:
+          type: number
+
+    Trade:
+      type: object
+      required: [id, symbol, type, volume, openPrice, status, openTime]
+      properties:
+        id:
+          type: integer
+        symbol:
+          type: string
+        type:
+          type: string
+          enum: [buy, sell]
+        volume:
+          type: number
+        openPrice:
+          type: number
+        closePrice:
+          type: ["number", "null"]
+        status:
+          type: string
+          enum: [open, closed]
+        pnl:
+          type: ["number", "null"]
+        openTime:
+          type: string
+        closeTime:
+          type: ["string", "null"]
+        takeProfit:
+          type: ["number", "null"]
+        stopLoss:
+          type: ["number", "null"]
+
+    TradeInput:
+      type: object
+      required: [symbol, type, volume]
+      properties:
+        symbol:
+          type: string
+        type:
+          type: string
+          enum: [buy, sell]
+        volume:
+          type: number
+        takeProfit:
+          type: ["number", "null"]
+        stopLoss:
+          type: ["number", "null"]
+
+    Market:
+      type: object
+      required: [symbol, name, category, price, change24h, change24hPercent, high24h, low24h, volume24h, spread]
+      properties:
+        symbol:
+          type: string
+        name:
+          type: string
+        category:
+          type: string
+          enum: [forex, crypto, stocks, commodities, indices]
+        price:
+          type: number
+        change24h:
+          type: number
+        change24hPercent:
+          type: number
+        high24h:
+          type: number
+        low24h:
+          type: number
+        volume24h:
+          type: number
+        spread:
+          type: number
+
+    Candle:
+      type: object
+      required: [time, open, high, low, close, volume]
+      properties:
+        time:
+          type: integer
+        open:
+          type: number
+        high:
+          type: number
+        low:
+          type: number
+        close:
+          type: number
+        volume:
+          type: number
+
+    Signal:
+      type: object
+      required: [id, symbol, direction, strength, confidence, entryPrice, targetPrice, stopLoss, timeframe, reasoning, timestamp, status]
+      properties:
+        id:
+          type: integer
+        symbol:
+          type: string
+        direction:
+          type: string
+          enum: [buy, sell]
+        strength:
+          type: string
+          enum: [weak, moderate, strong, very_strong]
+        confidence:
+          type: number
+        entryPrice:
+          type: number
+        targetPrice:
+          type: number
+        stopLoss:
+          type: number
+        timeframe:
+          type: string
+        reasoning:
+          type: string
+        timestamp:
+          type: string
+        status:
+          type: string
+          enum: [active, expired, triggered]
+
+    Wallet:
+      type: object
+      required: [id, balance, currency, totalDeposited, totalWithdrawn, totalPnl]
+      properties:
+        id:
+          type: integer
+        balance:
+          type: number
+        currency:
+          type: string
+        totalDeposited:
+          type: number
+        totalWithdrawn:
+          type: number
+        totalPnl:
+          type: number
+
+    Transaction:
+      type: object
+      required: [id, type, amount, currency, timestamp, status, description]
+      properties:
+        id:
+          type: integer
+        type:
+          type: string
+          enum: [deposit, withdrawal, trade_profit, trade_loss, fee, bonus]
+        amount:
+          type: number
+        currency:
+          type: string
+        timestamp:
+          type: string
+        status:
+          type: string
+          enum: [pending, completed, failed]
+        description:
+          type: string
+
+    FundInput:
+      type: object
+      required: [amount]
+      properties:
+        amount:
+          type: number
+
+    LeaderboardEntry:
+      type: object
+      required: [rank, username, displayName, totalPnl, totalPnlPercent, winRate, totalTrades, country, tier]
+      properties:
+        rank:
+          type: integer
+        username:
+          type: string
+        displayName:
+          type: string
+        totalPnl:
+          type: number
+        totalPnlPercent:
+          type: number
+        winRate:
+          type: number
+        totalTrades:
+          type: integer
+        country:
+          type: string
+        tier:
+          type: string
+          enum: [bronze, silver, gold, platinum, diamond]
+        avatarUrl:
+          type: ["string", "null"]

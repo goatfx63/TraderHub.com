@@ -1,0 +1,97 @@
+ADVANCED AI TRADING ASSISTANT
+
+Create an advanced floating AI assistant that works across the entire platform.
+
+FLOATING AI
+
+- AI widget must be movable and draggable anywhere on the screen.
+- AI must stay accessible on all pages.
+- AI can be minimized, expanded, docked, or moved.
+- AI should remember its last position.
+- AI should support voice and text interaction.
+- AI should have a professional trading assistant interface.
+
+AI MARKET ANALYSIS
+
+- AI continuously scans all available markets.
+- AI analyzes Forex, Crypto, Commodities, Indices, and Stocks.
+- AI identifies potential trading opportunities.
+- AI ranks opportunities by confidence level.
+- AI displays:
+  - Asset name
+  - Trend direction
+  - Confidence percentage
+  - Risk level
+  - Suggested stop loss
+  - Suggested take profit
+  - Risk-to-reward ratio
+
+Example:
+
+EUR/USD
+Direction: Buy
+Confidence: 82%
+Risk: Medium
+Suggested SL: 25 pips
+Suggested TP: 60 pips
+
+AI TRADE ASSISTANT
+
+- AI presents a list of potential opportunities.
+- User selects a market.
+- AI asks which account to use:
+  - Demo
+  - Real
+- AI asks for trade size or stake amount.
+- AI calculates risk before trade execution.
+- AI shows expected outcomes and risk metrics.
+- User must confirm before any trade is executed.
+
+AI EXECUTION SUPPORT
+
+- AI can prepare trades automatically.
+- AI can fill order forms automatically.
+- AI can calculate:
+  - Position size
+  - Stop loss
+  - Take profit
+  - Risk percentage
+- AI can manage open trades by suggesting adjustments.
+- AI can suggest scaling in or scaling out of positions.
+
+AI DASHBOARD
+
+- AI displays current market sentiment.
+- AI displays strongest trending assets.
+- AI displays highest-confidence opportunities.
+- AI displays economic-event impact warnings.
+- AI displays volatility alerts.
+
+AI LEARNING SYSTEM
+
+- AI remembers user preferences.
+- AI adapts recommendations to preferred assets.
+- AI tracks historical recommendations.
+- AI displays performance statistics for previous recommendations.
+
+AI SECURITY
+
+- AI cannot access passwords.
+- AI cannot modify balances.
+- AI cannot create fake profits.
+- AI cannot bypass user confirmation.
+- AI cannot guarantee winning trades.
+- AI must clearly display that trading involves risk.
+
+UI REQUIREMENTS
+
+- Make the AI look like a premium broker assistant.
+- Smooth animations.
+- Modern chat interface.
+- Quick action buttons.
+- Real-time notifications.
+- Mobile-friendly design.
+
+FINAL GOAL
+
+Create a highly advanced AI trading assistant that continuously analyzes markets, presents confidence-rated trading opportunities, helps users manage risk, and assists with trade execution while requiring user approval before placing trades.
